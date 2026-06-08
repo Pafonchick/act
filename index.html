@@ -1,0 +1,2262 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>СканКейс Ultra | Цифровой профиль нового поколения</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js">
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js">
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #eef2f8 0%, #e0e8f0 50%, #d4dfea 100%);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(circle at 1px 1px, rgba(30, 74, 118, 0.06) 1px, transparent 1px),
+                repeating-linear-gradient(45deg, rgba(30, 74, 118, 0.02) 0px, rgba(30, 74, 118, 0.02) 2px, transparent 2px, transparent 8px);
+            background-size: 40px 40px, 16px 16px;
+            pointer-events: none;
+            z-index: 0;
+            animation: bgShift 20s linear infinite;
+        }
+
+        @keyframes bgShift {
+            0% {
+                background-position: 0 0, 0 0;
+            }
+            100% {
+                background-position: 100px 100px, 50px 50px;
+            }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ========== ХЕДЕР ========== */
+        .hero-header {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(245, 249, 255, 0.96) 100%);
+            border-radius: 48px;
+            padding: 20px 32px;
+            margin-bottom: 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(4px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo-badge {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(145deg, #0f2b44, #1e4a76);
+            border-radius: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: 0 15px 30px -10px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        .logo-badge:hover {
+            transform: scale(1.02) rotate(1deg);
+        }
+
+        .logo-badge img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .logo-text h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #0a1e32, #1e4a76, #2c5a8c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-text .tag {
+            font-size: 0.7rem;
+            font-weight: 600;
+            background: #eef3fc;
+            padding: 4px 14px;
+            border-radius: 40px;
+            color: #1e4a76;
+            display: inline-block;
+            margin-top: 5px;
+        }
+
+        .header-center {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+
+        .slogan-badge {
+            background: linear-gradient(135deg, #1e4a76, #0f2b44);
+            padding: 10px 24px;
+            border-radius: 60px;
+            color: white;
+            font-weight: 700;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+            animation: softPulse 2s infinite;
+        }
+
+        @keyframes softPulse {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.02);
+            }
+        }
+
+        .user-status {
+            background: rgba(15, 43, 68, 0.08);
+            backdrop-filter: blur(4px);
+            padding: 8px 20px;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-weight: 600;
+            color: #0f2b44;
+            border: 1px solid rgba(30, 74, 118, 0.15);
+            transition: all 0.2s;
+        }
+
+        .logout-header-btn {
+            background: #c44536;
+            color: white;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.75rem;
+            transition: all 0.2s;
+        }
+
+        .logout-header-btn:hover {
+            background: #a33a2c;
+            transform: scale(1.02);
+        }
+
+        /* Кнопка разработчика */
+        .dev-mode-toggle {
+            background: linear-gradient(135deg, #1a1f2e, #0a0f1c);
+            color: #00ff9d;
+            border: 1px solid #00ff9d;
+            padding: 6px 14px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.75rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .dev-mode-toggle:hover {
+            background: #00ff9d;
+            color: #0a0f1c;
+            box-shadow: 0 0 20px rgba(0, 255, 157, 0.4);
+        }
+
+        .dev-mode-toggle.active {
+            background: #00ff9d;
+            color: #0a0f1c;
+            animation: devPulse 1.5s infinite;
+        }
+
+        @keyframes devPulse {
+            0%,
+            100% {
+                box-shadow: 0 0 10px rgba(0, 255, 157, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 25px rgba(0, 255, 157, 0.7);
+            }
+        }
+
+        /* ========== МОДАЛЬНОЕ ОКНО ========== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 40px;
+            max-width: 550px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            padding: 32px;
+            text-align: center;
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-icon {
+            font-size: 3.5rem;
+            margin-bottom: 16px;
+        }
+
+        .modal-title {
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+            color: #0a1e32;
+        }
+
+        .modal-desc {
+            color: #6c86a3;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .modal-features {
+            text-align: left;
+            background: #f8fafd;
+            border-radius: 24px;
+            padding: 16px;
+            margin: 16px 0;
+        }
+
+        .modal-features li {
+            list-style: none;
+            padding: 6px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .modal-features li i {
+            color: #1e4a76;
+            width: 24px;
+        }
+
+        .modal-close {
+            background: #0f2b44;
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        /* ========== ДЕМО-ПРОФИЛИ ========== */
+        .demo-profiles {
+            background: linear-gradient(135deg, white, #f8fafd);
+            border-radius: 32px;
+            padding: 20px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(30, 74, 118, 0.1);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+        }
+
+        .demo-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #eef2f8;
+        }
+
+        .demo-title i {
+            font-size: 1.4rem;
+            color: #1e4a76;
+            background: #e8f0fe;
+            padding: 8px;
+            border-radius: 16px;
+        }
+
+        .demo-title h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #0a1e32;
+        }
+
+        .demo-title span {
+            margin-left: auto;
+            font-size: 0.7rem;
+            background: #eef3fc;
+            padding: 4px 12px;
+            border-radius: 30px;
+        }
+
+        .profile-cards {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .profile-preview {
+            flex: 1;
+            min-width: 200px;
+            background: white;
+            border-radius: 24px;
+            padding: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            text-align: center;
+        }
+
+        .profile-preview:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 30px -12px rgba(0, 0, 0, 0.15);
+        }
+
+        .profile-preview.active {
+            border-color: #1e4a76;
+            background: linear-gradient(135deg, #f8fafd, white);
+            box-shadow: 0 8px 20px rgba(30, 74, 118, 0.1);
+        }
+
+        .profile-avatar {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(145deg, #0f2b44, #1e4a76);
+            border-radius: 20px;
+            margin: 0 auto 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .profile-name {
+            font-weight: 800;
+            font-size: 1rem;
+            color: #0a1e32;
+        }
+
+        .profile-role {
+            font-size: 0.7rem;
+            color: #6c86a3;
+        }
+
+        .demo-badge {
+            display: inline-block;
+            font-size: 0.6rem;
+            background: #e8f0fe;
+            padding: 2px 8px;
+            border-radius: 20px;
+            margin-top: 8px;
+        }
+
+        /* ========== ВЫБОР ОТОБРАЖЕНИЯ ========== */
+        .view-controls {
+            background: white;
+            border-radius: 100px;
+            padding: 8px 24px;
+            margin-bottom: 24px;
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+            transition: all 0.3s;
+        }
+
+        .view-controls.locked {
+            opacity: 0.5;
+            pointer-events: none;
+            filter: grayscale(0.5);
+        }
+
+        .view-btn {
+            padding: 8px 24px;
+            border-radius: 60px;
+            border: none;
+            background: transparent;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .view-btn.active {
+            background: #0f2b44;
+            color: white;
+        }
+
+        /* ========== КАРТОЧКИ ========== */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+            margin-bottom: 32px;
+        }
+
+        @media (max-width: 1000px) {
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+            body {
+                padding: 16px;
+            }
+            .hero-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            .logo-area {
+                justify-content: center;
+            }
+            .header-center {
+                justify-content: center;
+            }
+            .profile-cards {
+                flex-direction: column;
+            }
+        }
+
+        .premium-card {
+            background: white;
+            border-radius: 40px;
+            padding: 28px;
+            box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .premium-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 30px 45px -12px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-header-premium {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid #eef2f8;
+        }
+
+        .card-header-premium i {
+            font-size: 1.8rem;
+            background: #e8f0fe;
+            padding: 12px;
+            border-radius: 24px;
+            color: #1e4a76;
+        }
+
+        .card-header-premium h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #0a1e32;
+        }
+
+        .card-badge {
+            margin-left: auto;
+            background: #eef3fc;
+            padding: 5px 14px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        /* Визитка */
+        .vcard-premium {
+            text-align: center;
+        }
+
+        .avatar-premium {
+            width: 110px;
+            height: 110px;
+            background: linear-gradient(145deg, #0f2b44, #1e4a76);
+            border-radius: 35px;
+            margin: 0 auto 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.8rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 15px 25px -8px rgba(0, 0, 0, 0.2);
+        }
+
+        .name-premium {
+            font-size: 1.7rem;
+            font-weight: 800;
+            color: #0a1e32;
+        }
+
+        .title-premium {
+            color: #6c86a3;
+            font-size: 0.9rem;
+            margin-bottom: 16px;
+        }
+
+        .badge-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .info-badge-premium {
+            background: #f8fafd;
+            padding: 8px 16px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+        }
+
+        /* Медкарта */
+        .med-access-premium {
+            background: #f8fafd;
+            border-radius: 28px;
+            padding: 24px;
+            margin-bottom: 20px;
+            border: 1px solid #eef2f8;
+        }
+
+        .med-selector {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eef2f8;
+            padding-bottom: 12px;
+        }
+
+        .med-tab {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 600;
+            background: #f0f4fa;
+            color: #4a627a;
+            transition: all 0.2s;
+        }
+
+        .med-tab.active {
+            background: #0f2b44;
+            color: white;
+        }
+
+        .med-input-field {
+            margin-top: 16px;
+            display: none;
+        }
+
+        .med-input-field.active {
+            display: block;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .med-data-premium {
+            display: none;
+        }
+
+        .med-data-premium.visible {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .med-row-premium {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #eef2f8;
+            font-size: 0.9rem;
+        }
+
+        .emergency-premium {
+            background: #fff5f0;
+            border-left: 4px solid #c44536;
+            padding: 14px;
+            border-radius: 20px;
+            margin-top: 16px;
+        }
+
+        /* Бизнес-профиль — МАКСИМАЛЬНО ПРОКАЧАН */
+        .business-showcase {
+            display: none;
+        }
+
+        .business-showcase.visible {
+            display: block;
+        }
+
+        .business-dashboard {
+            background: linear-gradient(135deg, #f8fafd, white);
+            border-radius: 24px;
+            padding: 20px;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .dashboard-header h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #0a1e32;
+        }
+
+        .dashboard-kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .kpi-card {
+            background: white;
+            border-radius: 20px;
+            padding: 16px;
+            text-align: center;
+            border: 1px solid #eef2f8;
+            transition: all 0.2s;
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .kpi-icon {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+        }
+
+        .kpi-value {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #1e4a76;
+        }
+
+        .kpi-label {
+            font-size: 0.7rem;
+            color: #6c86a3;
+            font-weight: 600;
+        }
+
+        .kpi-trend {
+            font-size: 0.7rem;
+            margin-top: 4px;
+            font-weight: 600;
+        }
+
+        .kpi-trend.up {
+            color: #2b6e3c;
+        }
+
+        .kpi-trend.down {
+            color: #c44536;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .product-card {
+            background: linear-gradient(135deg, #f8fafd, white);
+            border-radius: 20px;
+            padding: 16px;
+            text-align: center;
+            border: 1px solid #eef2f8;
+            transition: all 0.2s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .product-icon {
+            font-size: 1.8rem;
+            color: #1e4a76;
+            margin-bottom: 8px;
+        }
+
+        .product-name {
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+
+        .product-price {
+            font-size: 0.7rem;
+            color: #2b6e3c;
+            font-weight: 600;
+        }
+
+        .business-stats {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            flex: 1;
+            background: #f8fafd;
+            border-radius: 20px;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #1e4a76;
+        }
+
+        .radar-container {
+            margin-top: 20px;
+            padding: 16px;
+            background: #f8fafd;
+            border-radius: 24px;
+        }
+
+        canvas {
+            max-height: 250px;
+            width: 100%;
+        }
+
+        .business-chart-controls {
+            display: flex;
+            gap: 10px;
+            margin-top: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .chart-update-btn {
+            background: #e8f0fe;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .chart-update-btn:hover {
+            background: #1e4a76;
+            color: white;
+        }
+
+        /* Терминал */
+        .encryption-log {
+            background: #0a0f1c;
+            color: #00ff9d;
+            font-family: 'Monaco', 'Menlo', monospace;
+            font-size: 0.7rem;
+            padding: 16px 20px;
+            border-radius: 24px;
+            margin-top: 24px;
+            max-height: 220px;
+            overflow-y: auto;
+            box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(0, 255, 157, 0.2);
+            border-left: 3px solid #00ff9d;
+            display: none;
+            transition: all 0.3s;
+        }
+
+        .encryption-log.visible {
+            display: block;
+        }
+
+        .encryption-log::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .encryption-log::-webkit-scrollbar-track {
+            background: #1a1f2e;
+            border-radius: 10px;
+        }
+
+        .encryption-log::-webkit-scrollbar-thumb {
+            background: #00ff9d;
+            border-radius: 10px;
+        }
+
+        .terminal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(0, 255, 157, 0.3);
+            color: #00ff9d;
+            font-weight: 700;
+        }
+
+        .terminal-clear-btn {
+            background: rgba(0, 255, 157, 0.2);
+            border: 1px solid #00ff9d;
+            color: #00ff9d;
+            padding: 4px 10px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.6rem;
+            transition: all 0.2s;
+        }
+
+        .terminal-clear-btn:hover {
+            background: #00ff9d;
+            color: #0a0f1c;
+        }
+
+        /* Футер */
+        .footer {
+            text-align: center;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(245, 249, 255, 0.95));
+            backdrop-filter: blur(8px);
+            margin-top: 24px;
+            padding: 14px 24px;
+            border-radius: 40px;
+            border: 1px solid rgba(30, 74, 118, 0.15);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 0.7rem;
+            color: #4a627a;
+        }
+
+        .footer-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .footer-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .security-badge {
+            background: #e8f0fe;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-weight: 600;
+            color: #1e4a76;
+        }
+
+        /* Нижняя панель */
+        .control-panel {
+            background: white;
+            border-radius: 32px;
+            margin-top: 24px;
+            overflow: hidden;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
+        }
+
+        .panel-header {
+            background: #f8fafd;
+            padding: 18px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .panel-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .panel-body.open {
+            max-height: 1200px;
+        }
+
+        .panel-inner {
+            padding: 28px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+        }
+
+        @media (max-width: 700px) {
+            .panel-inner {
+                grid-template-columns: 1fr;
+            }
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #6c86a3;
+            margin-bottom: 6px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid #e0e8f0;
+            border-radius: 24px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+        }
+
+        .btn {
+            background: #0f2b44;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 40px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-success {
+            background: #2b6e3c;
+        }
+
+        .key-item {
+            background: #f8fafd;
+            padding: 10px 16px;
+            border-radius: 20px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        hr {
+            margin: 16px 0;
+            border-color: #eef2f8;
+        }
+
+        .badge {
+            background: #eef3fc;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hero-header">
+            <div class="logo-area">
+                <div class="logo-badge">
+                    <img src="logo.png" alt="СканКейс" onerror="this.onerror=null; this.parentElement.innerHTML='<i class=\'fas fa-shield-haltered\' style=\'font-size:2.5rem; color:white;\'></i>';">
+                </div>
+                <div class="logo-text">
+                    <h1>СканКейс <span style="font-size:1rem;">ULTRA</span></h1>
+                    <div class="tag">цифровой профиль нового поколения</div>
+                </div>
+            </div>
+            <div class="header-center">
+                <div class="slogan-badge">
+                    <i class="fas fa-qrcode"></i> СКАНКЕЙС - всегда под рукой!
+                    <i class="fas fa-shield-alt" style="font-size:0.7rem;"></i>
+                </div>
+                <button class="dev-mode-toggle" id="devModeToggle" title="Режим разработчика">
+                    <i class="fas fa-terminal"></i> Dev
+                </button>
+                <div class="user-status" id="userHeaderInfo">
+                    <i class="fas fa-user-astronaut"></i>
+                    <span id="headerUsername">Гость (демо-режим просмотра)</span>
+                    <button class="logout-header-btn" id="logoutHeaderBtn" style="display: none;"><i class="fas fa-sign-out-alt"></i> Выйти</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- МОДАЛЬНОЕ ОКНО -->
+        <div class="modal" id="infoModal">
+            <div class="modal-content">
+                <div class="modal-icon" id="modalIcon"><i class="fas fa-info-circle"></i></div>
+                <div class="modal-title" id="modalTitle">Информация</div>
+                <div class="modal-desc" id="modalDesc"></div>
+                <div class="modal-features" id="modalFeatures"></div>
+                <button class="modal-close" onclick="closeModal()"><i class="fas fa-check"></i> Понятно</button>
+            </div>
+        </div>
+
+        <div class="demo-profiles" id="demoProfilesBlock">
+            <div class="demo-title">
+                <i class="fas fa-users-viewfinder"></i>
+                <h3>Демо-профили</h3>
+                <span id="demoProfilesBadge"><i class="fas fa-eye"></i> просмотр без авторизации</span>
+            </div>
+            <div class="profile-cards" id="demoProfileContainer">
+                <div class="profile-preview" data-profile="alexey" data-name="Алексей Игнатов" data-icon="user-tie" data-type="user">
+                    <div class="profile-avatar"><i class="fas fa-user-tie"></i></div>
+                    <div class="profile-name">Алексей Игнатов</div>
+                    <div class="profile-role">Пользовательский профиль</div>
+                    <div class="demo-badge"><i class="fas fa-id-card"></i> Полные данные</div>
+                </div>
+                <div class="profile-preview" data-profile="demo" data-name="Тестировщик" data-icon="flask" data-type="demo">
+                    <div class="profile-avatar"><i class="fas fa-flask"></i></div>
+                    <div class="profile-name">Тестировщик</div>
+                    <div class="profile-role">Демо-аккаунт</div>
+                    <div class="demo-badge"><i class="fas fa-chart-line"></i> Тестовые метки</div>
+                </div>
+                <div class="profile-preview" data-profile="business" data-name="Бизнес-профиль" data-icon="building" data-type="business">
+                    <div class="profile-avatar"><i class="fas fa-building"></i></div>
+                    <div class="profile-name">Бизнес-профиль</div>
+                    <div class="profile-role">Корпоративный</div>
+                    <div class="demo-badge"><i class="fas fa-chart-pie"></i> Аналитика</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="view-controls" id="viewControls">
+            <button class="view-btn active" data-view="both"><i class="fas fa-columns"></i> Обе карточки</button>
+            <button class="view-btn" data-view="vcard"><i class="fas fa-id-card"></i> Только визитка</button>
+            <button class="view-btn" data-view="medical"><i class="fas fa-heartbeat"></i> Только медкарта</button>
+        </div>
+
+        <div class="cards-grid" id="cardsGrid">
+            <div class="premium-card" id="vcardCard">
+                <div class="card-header-premium">
+                    <i class="fas fa-id-card"></i>
+                    <h2>Цифровая визитка</h2>
+                    <div class="card-badge"><i class="fas fa-globe"></i> Всегда доступна</div>
+                </div>
+                <div id="vcardContent"></div>
+            </div>
+            <div class="premium-card" id="medicalCard">
+                <div class="card-header-premium">
+                    <i class="fas fa-heartbeat"></i>
+                    <h2 id="medicalCardTitle">Медицинская карта</h2>
+                    <div class="card-badge" id="medicalCardBadge"><i class="fas fa-lock"></i> Требуется доступ</div>
+                </div>
+                <div id="medicalAccessPanel">
+                    <div class="med-access-premium" id="medicalAccessInner">
+                        <div class="med-selector">
+                            <div class="med-tab active" data-method="phone"><i class="fas fa-phone-alt"></i> По телефону</div>
+                            <div class="med-tab" data-method="code"><i class="fas fa-qrcode"></i> По медкоду</div>
+                        </div>
+                        <div id="phoneField" class="med-input-field active">
+                            <input type="tel" id="phoneInput" placeholder="Введите любой номер телефона">
+                        </div>
+                        <div id="codeField" class="med-input-field">
+                            <input type="text" id="medicalCodeInput" placeholder="Введите медкод (MED123 или DEMO456)">
+                        </div>
+                        <button class="btn" id="unlockMedicalBtn" style="margin-top: 16px; width: 100%;"><i class="fas fa-unlock-alt"></i> Получить доступ</button>
+                        <div id="medicalAccessError" style="margin-top: 12px; color: #c44536; font-size: 0.75rem;"></div>
+                    </div>
+                    <div id="medicalDataDisplay" class="med-data-premium"></div>
+                    <div id="businessDisplay" class="business-showcase"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="control-panel">
+            <div class="panel-header" id="panelHeader">
+                <span><i class="fas fa-sliders-h"></i> Управление аккаунтом</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="panel-body" id="panelBody">
+                <div class="panel-inner" id="panelInner"></div>
+            </div>
+        </div>
+
+        <div class="encryption-log" id="encryptionLog">
+            <div class="terminal-header">
+                <span><i class="fas fa-terminal"></i> Dev-терминал | Режим разработчика</span>
+                <button class="terminal-clear-btn" onclick="clearTerminal()"><i class="fas fa-eraser"></i> Очистить</button>
+            </div>
+            <div id="terminalEntries"></div>
+        </div>
+
+        <div class="footer">
+            <div class="footer-content">
+                <div class="footer-left">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>СканКейс Ultra — цифровая экосистема активной метки</span>
+                    <span class="security-badge"><i class="fas fa-lock"></i> AES-256</span>
+                </div>
+                <div class="footer-right">
+                    <span>© 2026 СканКейс</span>
+                    <span><i class="fas fa-heart" style="color:#c44536;"></i> Безопасность и информация прежде всего</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let radarChart = null;
+        let devModeActive = false;
+
+        // ========== РАСШИРЕННЫЙ ТЕРМИНАЛ С ХЭШАМИ ==========
+        function generateHash(str) {
+            let hash = 0;
+            for (let i = 0; i < str.length; i++) {
+                const char = str.charCodeAt(i);
+                hash = ((hash << 5) - hash) + char;
+                hash = hash & hash;
+            }
+            return Math.abs(hash).toString(16).padStart(8, '0');
+        }
+
+        function addLog(message, type = 'info') {
+            const terminalEntries = document.getElementById('terminalEntries');
+            const time = new Date().toLocaleTimeString();
+            const icons = { encrypt: '🔒', decrypt: '🔓', auth: '🔐', system: '🖥️', warning: '⚠️', success: '✅',
+                info: '📟', hash: '🔑' };
+            const icon = icons[type] || '💠';
+            const msgHash = generateHash(message + Date.now());
+            const entry = document.createElement('div');
+            entry.className = 'log-entry';
+            entry.innerHTML =
+                `[${time}] ${icon} ${message} | Hash: <span style="color:#00ff9d; opacity:0.7;">${msgHash}</span>`;
+            terminalEntries.appendChild(entry);
+            const logDiv = document.getElementById('encryptionLog');
+            logDiv.scrollTop = logDiv.scrollHeight;
+        }
+
+        function addSystemLog(message) {
+            addLog(message, 'system');
+        }
+
+        function addEncryptLog(message) {
+            addLog(message, 'encrypt');
+        }
+
+        function addDecryptLog(message) {
+            addLog(message, 'decrypt');
+        }
+
+        function clearTerminal() {
+            document.getElementById('terminalEntries').innerHTML = '';
+            addSystemLog('🧹 Терминал очищен');
+        }
+
+        function toggleDevMode() {
+            devModeActive = !devModeActive;
+            const terminal = document.getElementById('encryptionLog');
+            const toggleBtn = document.getElementById('devModeToggle');
+
+            if (devModeActive) {
+                terminal.classList.add('visible');
+                toggleBtn.classList.add('active');
+                addSystemLog('🔧 Режим разработчика АКТИВИРОВАН | Полный терминал включён');
+                addSystemLog(
+                    `🔐 Мастер-ключ AES-256: ${ENCRYPTION_KEY.substring(0, 12)}... | Длина: ${ENCRYPTION_KEY.length} симв.`
+                    );
+                addSystemLog(`🔑 Хэш мастер-ключа (SHA-256-подобный): ${generateHash(ENCRYPTION_KEY)}`);
+            } else {
+                terminal.classList.remove('visible');
+                toggleBtn.classList.remove('active');
+                addSystemLog('🔧 Режим разработчика ДЕАКТИВИРОВАН');
+            }
+        }
+
+        function showWelcomeModal() {
+            const modal = document.getElementById('infoModal');
+            const modalIcon = document.getElementById('modalIcon');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalDesc = document.getElementById('modalDesc');
+            const modalFeatures = document.getElementById('modalFeatures');
+
+            modalIcon.innerHTML = '<i class="fas fa-hand-sparkles" style="color:#1e4a76;"></i>';
+            modalTitle.innerHTML = 'Добро пожаловать в СканКейс Ultra!';
+            modalDesc.innerHTML =
+                'Вы находитесь в демонстрационной версии цифрового профиля нового поколения. Ознакомьтесь с возможностями платформы.';
+            modalFeatures.innerHTML = `
+                <li><i class="fas fa-id-card"></i> <strong>Цифровая визитка</strong> — всегда под рукой, доступна без авторизации</li>
+                <li><i class="fas fa-heartbeat"></i> <strong>Медицинская карта</strong> — доступ по телефону или медкоду</li>
+                <li><i class="fas fa-users-viewfinder"></i> <strong>Демо-профили</strong> — выберите профиль для просмотра</li>
+                <li><i class="fas fa-sign-in-alt"></i> <strong>Авторизация</strong> — войдите для полного доступа (alexey/123456)</li>
+                <li><i class="fas fa-terminal"></i> <strong>Dev-режим</strong> — нажмите кнопку Dev для терминала</li>
+                <li><i class="fas fa-chart-pie"></i> <strong>Бизнес-аналитика</strong> — выберите бизнес-профиль для дашборда</li>
+            `;
+            modal.classList.add('active');
+            addSystemLog('👋 Приветственное окно открыто | Новый пользователь');
+        }
+
+        function showModal(profileId, profileName, profileType, isWelcome = false) {
+            const modal = document.getElementById('infoModal');
+            const modalIcon = document.getElementById('modalIcon');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalDesc = document.getElementById('modalDesc');
+            const modalFeatures = document.getElementById('modalFeatures');
+
+            if (isWelcome) {
+                modalIcon.innerHTML = '<i class="fas fa-hand-peace" style="color:#2b6e3c;"></i>';
+                modalTitle.innerHTML = `Добро пожаловать, ${profileName}!`;
+                modalDesc.innerHTML =
+                    `Вы успешно авторизовались в системе СканКейс Ultra. Теперь вам доступно полное редактирование профиля и управление ключами.`;
+                modalFeatures.innerHTML = `
+                    <li><i class="fas fa-check-circle"></i> Редактирование визитки</li>
+                    <li><i class="fas fa-heartbeat"></i> Управление медицинской картой</li>
+                    <li><i class="fas fa-key"></i> Добавление и удаление ключей</li>
+                    <li><i class="fas fa-shield-alt"></i> Полный доступ к зашифрованным данным</li>
+                    <li><i class="fas fa-columns"></i> Переключение режимов отображения</li>
+                `;
+            } else if (profileType === 'user') {
+                modalIcon.innerHTML = '<i class="fas fa-user-tie" style="color:#1e4a76;"></i>';
+                modalTitle.innerHTML = `${profileName} — Пользовательский профиль`;
+                modalDesc.innerHTML =
+                    `Полноценный цифровой профиль с возможностью редактирования всех данных после авторизации.`;
+                modalFeatures.innerHTML = `
+                    <li><i class="fas fa-check-circle"></i> Полная цифровая визитка с контактами</li>
+                    <li><i class="fas fa-heartbeat"></i> Развёрнутая медицинская карта</li>
+                    <li><i class="fas fa-key"></i> Управление личными ключами доступа</li>
+                    <li><i class="fas fa-shield-alt"></i> Шифрование всех данных AES-256</li>
+                    <li><i class="fas fa-edit"></i> Редактирование профиля после входа</li>
+                `;
+            } else if (profileType === 'demo') {
+                modalIcon.innerHTML = '<i class="fas fa-flask" style="color:#2b6e3c;"></i>';
+                modalTitle.innerHTML = `${profileName} — Тестовый аккаунт`;
+                modalDesc.innerHTML = `Демонстрационный профиль для ознакомления с функционалом платформы.`;
+                modalFeatures.innerHTML = `
+                    <li><i class="fas fa-chart-line"></i> Тестовые медицинские данные</li>
+                    <li><i class="fas fa-key"></i> Примеры ключей доступа</li>
+                    <li><i class="fas fa-eye"></i> Полный просмотр функционала</li>
+                    <li><i class="fas fa-flask"></i> Безопасная тестовая среда</li>
+                    <li><i class="fas fa-sync-alt"></i> Данные не требуют сохранения</li>
+                `;
+            } else {
+                modalIcon.innerHTML = '<i class="fas fa-chart-line" style="color:#c44536;"></i>';
+                modalTitle.innerHTML = `${profileName} — Корпоративный портал`;
+                modalDesc.innerHTML =
+                    `Бизнес-решение для компаний: аналитика, продукты и корпоративные услуги с интерактивным дашбордом.`;
+                modalFeatures.innerHTML = `
+                    <li><i class="fas fa-chart-pie"></i> Интерактивная бизнес-аналитика</li>
+                    <li><i class="fas fa-store"></i> Витрина продуктов и услуг</li>
+                    <li><i class="fas fa-chart-line"></i> Динамический радар метрик</li>
+                    <li><i class="fas fa-tachometer-alt"></i> KPI дашборд с трендами</li>
+                    <li><i class="fas fa-building"></i> Корпоративные решения B2B</li>
+                `;
+            }
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('infoModal').classList.remove('active');
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('infoModal');
+            if (event.target === modal) closeModal();
+        }
+
+        function initRadarChart(dataset) {
+            const ctx = document.getElementById('radarChart');
+            if (!ctx) return;
+            if (radarChart) radarChart.destroy();
+            const defaultData = dataset || [95, 88, 92, 78, 96, 85];
+            radarChart = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['Безопасность', 'Скорость', 'Доступность', 'Интеграция', 'Поддержка',
+                    'Масштаб'],
+                    datasets: [{
+                        label: 'СканКейс Бизнес',
+                        data: defaultData,
+                        backgroundColor: 'rgba(30, 74, 118, 0.2)',
+                        borderColor: '#1e4a76',
+                        borderWidth: 2,
+                        pointBackgroundColor: '#1e4a76',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: '#1e4a76'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    scales: { r: { beginAtZero: true, max: 100, ticks: { stepSize: 20 } } },
+                    plugins: { legend: { position: 'bottom' } }
+                }
+            });
+        }
+
+        function updateRadarWithRandom() {
+            if (currentDemoProfile === 'business' && !currentUser) {
+                const newData = [
+                    Math.floor(Math.random() * 20) + 80,
+                    Math.floor(Math.random() * 20) + 75,
+                    Math.floor(Math.random() * 20) + 80,
+                    Math.floor(Math.random() * 25) + 70,
+                    Math.floor(Math.random() * 20) + 80,
+                    Math.floor(Math.random() * 20) + 75
+                ];
+                if (radarChart) {
+                    radarChart.data.datasets[0].data = newData;
+                    radarChart.update();
+                    if (devModeActive) {
+                        addLog(`📊 Обновление бизнес-метрик: [${newData.join(', ')}]`, 'info');
+                    }
+                }
+            }
+        }
+
+        const ENCRYPTION_KEY = "ScancaseMasterKey2026!SecureAES_256bit_Ultra";
+
+        function encryptData(data) {
+            if (devModeActive) {
+                addEncryptLog(
+                    `Шифрование AES-256 (CBC режим)... | Исходный размер: ${JSON.stringify(data).length} байт`);
+            }
+            const encrypted = CryptoJS.AES.encrypt(JSON.stringify(data), ENCRYPTION_KEY).toString();
+            if (devModeActive) {
+                addEncryptLog(`Данные зашифрованы | Длина: ${encrypted.length} симв. | Хэш: ${generateHash(encrypted)}`);
+            }
+            return encrypted;
+        }
+
+        function decryptData(encryptedData) {
+            if (devModeActive) {
+                addDecryptLog(`Дешифрование AES-256... | Длина: ${encryptedData.length} симв.`);
+            }
+            try {
+                const bytes = CryptoJS.AES.decrypt(encryptedData, ENCRYPTION_KEY);
+                const decrypted = bytes.toString(CryptoJS.enc.Utf8);
+                if (devModeActive) {
+                    addDecryptLog(`Расшифровано успешно | Размер: ${decrypted.length} байт | Хэш: ${generateHash(decrypted)}`);
+                }
+                return JSON.parse(decrypted);
+            } catch (e) {
+                if (devModeActive) {
+                    addDecryptLog(`Ошибка дешифрования: ${e.message}`);
+                }
+                return null;
+            }
+        }
+
+        const DB_USERS = 'scancase_users_final_v8';
+        const DB_SESSION = 'scancase_session_final_v8';
+
+        let viewStats = JSON.parse(localStorage.getItem('scancase_stats') || '{"alexey":0,"demo":0,"business":0}');
+
+        function incrementView(profile) {
+            viewStats[profile] = (viewStats[profile] || 0) + 1;
+            localStorage.setItem('scancase_stats', JSON.stringify(viewStats));
+            if (devModeActive) {
+                addSystemLog(`📈 Счётчик просмотров профиля "${profile}": ${viewStats[profile]}`);
+            }
+        }
+
+        function loadAllUsers() {
+            const encrypted = localStorage.getItem(DB_USERS);
+            if (!encrypted) {
+                if (devModeActive) addSystemLog(`📦 Создание защищённой базы данных...`);
+                const defaultUsers = {
+                    "alexey": {
+                        username: "alexey",
+                        passwordHash: btoa("123456"),
+                        phone: "+79161234567",
+                        medicalCode: "MED123",
+                        profile: {
+                            fullName: "Алексей Игнатов",
+                            title: "Ведущий инженер-проектировщик | Эксперт по цифровой безопасности",
+                            email: "alexey@scancase.ru",
+                            phone: "+7 916 123 45 67",
+                            company: "ТехноПроект | Департамент инноваций"
+                        },
+                        medical: {
+                            bloodType: "II (A) Rh+",
+                            allergies: "Пенициллин (тяжёлая), арахис, пыльца берёзы",
+                            chronic: "Бронхиальная астма (контролируемая)",
+                            emergencyContact: "Елена Игнатова +7 916 111 22 33",
+                            medications: "Сальбутамол, Лоратадин",
+                            weight: "78",
+                            height: "182"
+                        },
+                        keys: ["GARAGE-42", "OFFICE-101", "HOMEGATE", "SERVER-ROOM"]
+                    },
+                    "demo": {
+                        username: "demo",
+                        passwordHash: btoa("demo"),
+                        phone: "+79998887766",
+                        medicalCode: "DEMO456",
+                        profile: {
+                            fullName: "Тестовый Пользователь",
+                            title: "Инженер по тестированию | QA Specialist",
+                            email: "test@scancase.ru",
+                            phone: "+7 999 888 77 66",
+                            company: "СканКейс Тестлаб"
+                        },
+                        medical: {
+                            bloodType: "I (O) Rh-",
+                            allergies: "Нет известных аллергий",
+                            chronic: "Нет хронических заболеваний",
+                            emergencyContact: "Служба поддержки: 8-800-555-35-35",
+                            medications: "Не принимает постоянных препаратов",
+                            weight: "70",
+                            height: "175"
+                        },
+                        keys: ["TEST-KEY-001", "DEMO-GATE", "QA-LAB-01", "SCAN-TEST-2024"]
+                    }
+                };
+                localStorage.setItem(DB_USERS, encryptData(defaultUsers));
+                return defaultUsers;
+            }
+            return decryptData(encrypted);
+        }
+
+        function saveAllUsers(users) {
+            localStorage.setItem(DB_USERS, encryptData(users));
+        }
+
+        let currentUser = null;
+        let medicalUnlocked = false;
+        let unlockedMedicalData = null;
+        let currentViewMode = 'both';
+        let activeMethod = 'phone';
+        let currentDemoProfile = 'alexey';
+
+        const demoProfilesData = {
+            alexey: {
+                type: 'user',
+                profile: {
+                    fullName: "Алексей Игнатов",
+                    title: "Ведущий инженер-проектировщик | Эксперт по цифровой безопасности",
+                    email: "alexey@scancase.ru",
+                    phone: "+7 916 123 45 67",
+                    company: "ТехноПроект | Департамент инноваций"
+                },
+                medical: {
+                    bloodType: "II (A) Rh+",
+                    allergies: "Пенициллин (тяжёлая), арахис, пыльца берёзы",
+                    chronic: "Бронхиальная астма (контролируемая)",
+                    emergencyContact: "Елена Игнатова +7 916 111 22 33",
+                    medications: "Сальбутамол, Лоратадин",
+                    weight: "78",
+                    height: "182"
+                },
+                tagNumber: "TAG-A7F3-92B1",
+                keys: ["GARAGE-42", "OFFICE-101", "HOMEGATE", "SERVER-ROOM"]
+            },
+            demo: {
+                type: 'demo',
+                profile: {
+                    fullName: "Тестовый Пользователь",
+                    title: "Инженер по тестированию | QA Specialist",
+                    email: "test@scancase.ru",
+                    phone: "+7 999 888 77 66",
+                    company: "СканКейс Тестлаб"
+                },
+                medical: {
+                    bloodType: "I (O) Rh-",
+                    allergies: "Нет известных аллергий",
+                    chronic: "Нет хронических заболеваний",
+                    emergencyContact: "Служба поддержки: 8-800-555-35-35",
+                    medications: "Не принимает постоянных препаратов",
+                    weight: "70",
+                    height: "175"
+                },
+                tagNumber: "DEMO-TAG-0001",
+                keys: ["TEST-KEY-001", "DEMO-GATE", "QA-LAB-01", "SCAN-TEST-2024"]
+            },
+            business: {
+                type: 'business',
+                profile: {
+                    fullName: "СканКейс Корпоративный",
+                    title: "Платформа для бизнеса | Цифровые решения",
+                    email: "business@scancase.ru",
+                    phone: "+7 800 555 35 35",
+                    company: "СканКейс Бизнес"
+                },
+                kpi: {
+                    revenue: { value: "₽12.8M", trend: "up", change: "+18%" },
+                    clients: { value: "156", trend: "up", change: "+12%" },
+                    satisfaction: { value: "99.97%", trend: "up", change: "+0.3%" },
+                    responseTime: { value: "0.8с", trend: "down", change: "-15%" }
+                },
+                products: [
+                    { name: "СканКейс Pro", icon: "fa-crown", price: "от 990₽/мес" },
+                    { name: "Корпоративный доступ", icon: "fa-building", price: "по запросу" },
+                    { name: "API интеграция", icon: "fa-code", price: "от 5000₽" },
+                    { name: "Безопасное хранение", icon: "fa-shield-alt", price: "включено" },
+                    { name: "24/7 Поддержка", icon: "fa-headset", price: "премиум" },
+                    { name: "Аналитика данных", icon: "fa-chart-line", price: "в подарок" }
+                ],
+                stats: { clients: "156+", trustScore: "99.97%", uptime: "99.995%", partners: "48" },
+                radarData: [95, 88, 92, 78, 96, 85]
+            }
+        };
+
+        function loadSession() {
+            const session = localStorage.getItem(DB_SESSION);
+            if (session) {
+                const decrypted = decryptData(session);
+                if (decrypted && decrypted.username) {
+                    const users = loadAllUsers();
+                    if (users[decrypted.username]) {
+                        currentUser = { ...users[decrypted.username], username: decrypted.username };
+                        medicalUnlocked = true;
+                        unlockedMedicalData = currentUser;
+                        if (devModeActive) addSystemLog(
+                            `✅ Сессия загружена: ${currentUser.username}`);
+                        return true;
+                    }
+                }
+            }
+            currentUser = null;
+            medicalUnlocked = false;
+            unlockedMedicalData = null;
+            if (devModeActive) addSystemLog(`👤 Режим гостя — просмотр демо-профилей`);
+            return false;
+        }
+
+        function saveSession(user) {
+            if (user) {
+                const sessionData = encryptData({ username: user.username });
+                localStorage.setItem(DB_SESSION, sessionData);
+                if (devModeActive) addEncryptLog(`Сессия сохранена для: ${user.username}`);
+            } else {
+                localStorage.removeItem(DB_SESSION);
+            }
+        }
+
+        function login(username, password) {
+            const users = loadAllUsers();
+            const user = users[username];
+            if (user && user.passwordHash === btoa(password)) {
+                currentUser = { ...user, username: username };
+                medicalUnlocked = true;
+                unlockedMedicalData = currentUser;
+                saveSession(currentUser);
+                addSystemLog(`✅ Успешный вход: ${username} | Хэш пароля: ${generateHash(password)}`);
+                incrementView(username);
+                renderAll();
+                showModal(username, currentUser.profile.fullName, 'user', true);
+                return true;
+            }
+            addSystemLog(`❌ Ошибка входа: ${username} | Неверные учетные данные`);
+            return false;
+        }
+
+        function register(username, password, phone, fullName) {
+            const users = loadAllUsers();
+            if (users[username]) return { success: false, error: "Пользователь уже существует" };
+            const medicalCode = "MED" + Math.random().toString(36).substring(2, 8).toUpperCase();
+            users[username] = {
+                username: username,
+                passwordHash: btoa(password),
+                phone: phone.replace(/\D/g, ''),
+                medicalCode: medicalCode,
+                profile: {
+                    fullName: fullName || username,
+                    title: "Новый пользователь",
+                    email: "",
+                    phone: phone,
+                    company: "СканКейс"
+                },
+                medical: {
+                    bloodType: "Не указано",
+                    allergies: "Не указано",
+                    chronic: "Не указано",
+                    emergencyContact: "Не указано",
+                    medications: "Не указано",
+                    weight: "",
+                    height: ""
+                },
+                keys: []
+            };
+            saveAllUsers(users);
+            addSystemLog(
+                `✅ Новый пользователь: ${username} | Код: ${medicalCode} | Хэш: ${generateHash(username + password)}`);
+            return { success: true, medicalCode: medicalCode };
+        }
+
+        function logout() {
+            addSystemLog(`👋 Выход: ${currentUser?.username} | Сессия завершена`);
+            currentUser = null;
+            medicalUnlocked = false;
+            unlockedMedicalData = null;
+            currentDemoProfile = 'alexey';
+            saveSession(null);
+            updateViewControlsState();
+            renderAll();
+            if (devModeActive) addSystemLog('🔄 Состояние сброшено до гостевого режима');
+        }
+
+        function updateUserData(section, data) {
+            if (!currentUser) return;
+            const users = loadAllUsers();
+            users[currentUser.username][section] = { ...users[currentUser.username][section], ...data };
+            saveAllUsers(users);
+            currentUser = { ...users[currentUser.username], username: currentUser.username };
+            if (section === 'medical') {
+                unlockedMedicalData = currentUser;
+            }
+            addSystemLog(`✏️ Обновлён раздел: ${section} | Данные: ${JSON.stringify(data).substring(0, 50)}...`);
+            renderAll();
+        }
+
+        function addKey(keyValue) {
+            if (!currentUser || !keyValue.trim()) return false;
+            const users = loadAllUsers();
+            if (!users[currentUser.username].keys.includes(keyValue.trim())) {
+                users[currentUser.username].keys.push(keyValue.trim());
+                saveAllUsers(users);
+                currentUser.keys = users[currentUser.username].keys;
+                addSystemLog(`🔑 Добавлен ключ: ${keyValue} | Хэш: ${generateHash(keyValue)}`);
+                renderAll();
+                return true;
+            }
+            return false;
+        }
+
+        function removeKey(keyValue) {
+            if (!currentUser) return;
+            const users = loadAllUsers();
+            users[currentUser.username].keys = users[currentUser.username].keys.filter(k => k !== keyValue);
+            saveAllUsers(users);
+            currentUser.keys = users[currentUser.username].keys;
+            addSystemLog(`🗑️ Удалён ключ: ${keyValue}`);
+            renderAll();
+        }
+
+        function clearAllKeys() {
+            if (!currentUser) return;
+            const users = loadAllUsers();
+            users[currentUser.username].keys = [];
+            saveAllUsers(users);
+            currentUser.keys = [];
+            addSystemLog(`🧹 Очищены все ключи | Пользователь: ${currentUser.username}`);
+            renderAll();
+        }
+
+        function unlockMedical(inputValue, type) {
+            if (currentUser) {
+                medicalUnlocked = true;
+                unlockedMedicalData = currentUser;
+                renderMedicalDisplay();
+                addSystemLog(`🔓 Медкарта автоматически доступна: ${currentUser.username}`);
+                return true;
+            }
+
+            const users = loadAllUsers();
+            if (type === 'phone') {
+                addSystemLog(`📱 Доступ по телефону: ${inputValue} (демо-режим)`);
+                const currentDemo = demoProfilesData[currentDemoProfile];
+                if (currentDemo.type === 'user' || currentDemo.type === 'demo') {
+                    unlockedMedicalData = currentDemo;
+                } else {
+                    unlockedMedicalData = { medical: demoProfilesData.alexey.medical };
+                }
+                medicalUnlocked = true;
+                renderMedicalDisplay();
+                return true;
+            } else {
+                for (let u in users) {
+                    if (users[u].medicalCode === inputValue) {
+                        unlockedMedicalData = users[u];
+                        medicalUnlocked = true;
+                        addSystemLog(`🔓 Медкарта разблокирована по коду: ${users[u].profile.fullName}`);
+                        renderMedicalDisplay();
+                        return true;
+                    }
+                }
+                addSystemLog(`❌ Код ${inputValue} не найден`);
+                return false;
+            }
+        }
+
+        function updateViewControlsState() {
+            const viewControls = document.getElementById('viewControls');
+            if (currentUser) {
+                viewControls.classList.remove('locked');
+                if (devModeActive) addSystemLog('🔓 Переключатели отображения РАЗБЛОКИРОВАНЫ (авторизован)');
+            } else {
+                viewControls.classList.add('locked');
+                currentViewMode = 'both';
+                document.querySelectorAll('.view-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                    if (btn.getAttribute('data-view') === 'both') btn.classList.add('active');
+                });
+                if (devModeActive) addSystemLog('🔒 Переключатели отображения ЗАБЛОКИРОВАНЫ (гость)');
+            }
+        }
+
+        function renderAll() {
+            renderVcardFull();
+            renderMedicalDisplay();
+            renderBottomPanel();
+            updateHeader();
+            updateCardVisibility();
+            updateViewControlsState();
+            setupMedTabs();
+            updateDemoProfileActive();
+            updateProfileBlockVisibility();
+            if (currentDemoProfile === 'business' && !currentUser) {
+                setTimeout(() => initRadarChart(demoProfilesData.business.radarData), 100);
+            }
+        }
+
+        function updateProfileBlockVisibility() {
+            const demoBlock = document.getElementById('demoProfilesBlock');
+            const demoBadge = document.getElementById('demoProfilesBadge');
+            if (currentUser) {
+                demoBlock.style.display = 'block';
+                demoBadge.innerHTML = '<i class="fas fa-edit"></i> Выберите профиль для переключения';
+            } else {
+                demoBlock.style.display = 'block';
+                demoBadge.innerHTML = '<i class="fas fa-eye"></i> просмотр без авторизации';
+            }
+        }
+
+        function updateDemoProfileActive() {
+            document.querySelectorAll('.profile-preview').forEach(el => {
+                const profile = el.getAttribute('data-profile');
+                el.classList.toggle('active', profile === currentDemoProfile && !currentUser);
+            });
+
+            const headerSpan = document.getElementById('headerUsername');
+            if (!currentUser) {
+                const profileNames = { alexey: 'Алексей Игнатов', demo: 'Тестовый режим', business: 'Бизнес-портал' };
+                headerSpan.innerHTML =
+                    `<i class="fas fa-eye"></i> Гость — просмотр: ${profileNames[currentDemoProfile]}`;
+                document.getElementById('logoutHeaderBtn').style.display = 'none';
+            } else {
+                headerSpan.innerHTML =
+                    `<i class="fas fa-check-circle" style="color:#2b6e3c;"></i> ${currentUser.profile.fullName || currentUser.username}`;
+                document.getElementById('logoutHeaderBtn').style.display = 'inline-flex';
+            }
+        }
+
+        function setupMedTabs() {
+            document.querySelectorAll('.med-tab').forEach(tab => {
+                tab.removeEventListener('click', handleTabClick);
+                tab.addEventListener('click', handleTabClick);
+            });
+        }
+
+        function handleTabClick(e) {
+            const tab = e.currentTarget;
+            document.querySelectorAll('.med-tab').forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            activeMethod = tab.getAttribute('data-method');
+            document.getElementById('phoneField').classList.toggle('active', activeMethod === 'phone');
+            document.getElementById('codeField').classList.toggle('active', activeMethod === 'code');
+        }
+
+        function updateHeader() {
+            updateViewControlsState();
+        }
+
+        function updateCardVisibility() {
+            const vcardCard = document.getElementById('vcardCard');
+            const medicalCard = document.getElementById('medicalCard');
+
+            if (!currentUser) {
+                vcardCard.style.display = 'block';
+                medicalCard.style.display = 'block';
+                document.querySelectorAll('.view-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                    if (btn.getAttribute('data-view') === 'both') btn.classList.add('active');
+                });
+                return;
+            }
+
+            if (currentViewMode === 'both') {
+                vcardCard.style.display = 'block';
+                medicalCard.style.display = 'block';
+            } else if (currentViewMode === 'vcard') {
+                vcardCard.style.display = 'block';
+                medicalCard.style.display = 'none';
+            } else {
+                vcardCard.style.display = 'none';
+                medicalCard.style.display = 'block';
+            }
+            document.querySelectorAll('.view-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-view') === currentViewMode);
+            });
+        }
+
+        function renderVcardFull() {
+            const container = document.getElementById('vcardContent');
+            let displayUser = currentUser;
+            if (!displayUser) displayUser = demoProfilesData[currentDemoProfile];
+            container.innerHTML = `
+                <div class="vcard-premium">
+                    <div class="avatar-premium" id="avatarClick"><i class="fas fa-user-astronaut"></i></div>
+                    <div class="name-premium">${escapeHtml(displayUser.profile.fullName)}</div>
+                    <div class="title-premium">${escapeHtml(displayUser.profile.title)}</div>
+                    <div class="badge-container">
+                        <span class="info-badge-premium"><i class="fas fa-envelope"></i> ${escapeHtml(displayUser.profile.email)}</span>
+                        <span class="info-badge-premium"><i class="fas fa-phone"></i> ${escapeHtml(displayUser.profile.phone)}</span>
+                        <span class="info-badge-premium"><i class="fas fa-building"></i> ${escapeHtml(displayUser.profile.company)}</span>
+                    </div>
+                    <div class="working-hours" style="background:linear-gradient(145deg, #f0f6fe, #e8f0fe); padding:10px 18px; border-radius:60px; display:inline-block; margin-top:16px; font-size:0.8rem; font-weight:600; color:#1e4a76;">
+                        <i class="far fa-clock"></i> Работаем: ПН-ПТ 9:00–20:00 | СБ 10:00–16:00
+                    </div>
+                    ${!currentUser ? '<div class="badge" style="margin-top:12px;"><i class="fas fa-info-circle"></i> Демо-режим просмотра</div>' : ''}
+                </div>
+            `;
+            document.getElementById('avatarClick')?.addEventListener('click', () => {
+                if (!currentUser) document.getElementById('panelHeader').click();
+            });
+        }
+
+        function renderMedicalDisplay() {
+            const accessPanel = document.getElementById('medicalAccessInner');
+            const dataDisplay = document.getElementById('medicalDataDisplay');
+            const businessDisplay = document.getElementById('businessDisplay');
+            const medicalTitle = document.getElementById('medicalCardTitle');
+            const medicalBadge = document.getElementById('medicalCardBadge');
+            const currentDemo = demoProfilesData[currentDemoProfile];
+
+            if (currentDemoProfile === 'business' && !currentUser) {
+                medicalTitle.innerHTML = 'Бизнес-аналитика';
+                medicalBadge.innerHTML = '<i class="fas fa-chart-line"></i> Корпоративный портал';
+                accessPanel.style.display = 'none';
+                dataDisplay.classList.remove('visible');
+                businessDisplay.classList.add('visible');
+                businessDisplay.innerHTML = `
+                    <div class="business-dashboard">
+                        <div class="dashboard-header">
+                            <h3><i class="fas fa-tachometer-alt"></i> KPI Дашборд</h3>
+                            <span class="badge"><i class="fas fa-sync-alt"></i> Обновляется динамически</span>
+                        </div>
+                        <div class="dashboard-kpi-grid">
+                            <div class="kpi-card">
+                                <div class="kpi-icon">💰</div>
+                                <div class="kpi-value">${currentDemo.kpi.revenue.value}</div>
+                                <div class="kpi-label">Выручка</div>
+                                <div class="kpi-trend ${currentDemo.kpi.revenue.trend}"><i class="fas fa-arrow-${currentDemo.kpi.revenue.trend}"></i> ${currentDemo.kpi.revenue.change}</div>
+                            </div>
+                            <div class="kpi-card">
+                                <div class="kpi-icon">👥</div>
+                                <div class="kpi-value">${currentDemo.kpi.clients.value}</div>
+                                <div class="kpi-label">Клиенты</div>
+                                <div class="kpi-trend ${currentDemo.kpi.clients.trend}"><i class="fas fa-arrow-${currentDemo.kpi.clients.trend}"></i> ${currentDemo.kpi.clients.change}</div>
+                            </div>
+                            <div class="kpi-card">
+                                <div class="kpi-icon">⭐</div>
+                                <div class="kpi-value">${currentDemo.kpi.satisfaction.value}</div>
+                                <div class="kpi-label">Удовлетворённость</div>
+                                <div class="kpi-trend ${currentDemo.kpi.satisfaction.trend}"><i class="fas fa-arrow-${currentDemo.kpi.satisfaction.trend}"></i> ${currentDemo.kpi.satisfaction.change}</div>
+                            </div>
+                            <div class="kpi-card">
+                                <div class="kpi-icon">⚡</div>
+                                <div class="kpi-value">${currentDemo.kpi.responseTime.value}</div>
+                                <div class="kpi-label">Время ответа</div>
+                                <div class="kpi-trend ${currentDemo.kpi.responseTime.trend}"><i class="fas fa-arrow-${currentDemo.kpi.responseTime.trend}"></i> ${currentDemo.kpi.responseTime.change}</div>
+                            </div>
+                        </div>
+                        <h3 style="margin-bottom:16px;"><i class="fas fa-store"></i> Продукты и услуги</h3>
+                        <div class="product-grid">
+                            ${currentDemo.products.map(p => `
+                                <div class="product-card">
+                                    <div class="product-icon"><i class="fas ${p.icon}"></i></div>
+                                    <div class="product-name">${p.name}</div>
+                                    <div class="product-price">${p.price}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <div class="business-stats">
+                            <div class="stat-item"><div class="stat-value">${currentDemo.stats.clients}</div><div class="stat-label">Клиентов</div></div>
+                            <div class="stat-item"><div class="stat-value">${currentDemo.stats.trustScore}</div><div class="stat-label">Доверие</div></div>
+                            <div class="stat-item"><div class="stat-value">${currentDemo.stats.uptime}</div><div class="stat-label">Аптайм</div></div>
+                            <div class="stat-item"><div class="stat-value">${currentDemo.stats.partners}</div><div class="stat-label">Партнёров</div></div>
+                        </div>
+                        <div class="radar-container"><canvas id="radarChart" width="400" height="250"></canvas></div>
+                        <div class="business-chart-controls">
+                            <button class="chart-update-btn" onclick="updateRadarWithRandom()"><i class="fas fa-chart-line"></i> Обновить метрики</button>
+                            <button class="chart-update-btn" onclick="updateBusinessKPIs()"><i class="fas fa-sync-alt"></i> Обновить KPI</button>
+                        </div>
+                        <div class="badge" style="margin-top:16px;"><i class="fas fa-chart-pie"></i> Динамические метрики производительности | Обновляется в реальном времени</div>
+                    </div>
+                `;
+                initRadarChart(currentDemo.radarData);
+                return;
+            } else {
+                medicalTitle.innerHTML = 'Медицинская карта';
+                medicalBadge.innerHTML = currentUser ? '<i class="fas fa-unlock-alt"></i> Полный доступ' :
+                    '<i class="fas fa-lock"></i> Требуется доступ';
+                businessDisplay.classList.remove('visible');
+            }
+
+            if (medicalUnlocked && unlockedMedicalData) {
+                const med = unlockedMedicalData.medical;
+                accessPanel.style.display = 'none';
+                dataDisplay.classList.add('visible');
+                dataDisplay.innerHTML = `
+                    <div class="med-row-premium"><span class="med-label">🩸 Группа крови</span><span><strong>${escapeHtml(med.bloodType || '—')}</strong></span></div>
+                    <div class="med-row-premium"><span class="med-label">⚠️ Аллергии</span><span>${escapeHtml(med.allergies || '—')}</span></div>
+                    <div class="med-row-premium"><span class="med-label">🏥 Хронические</span><span>${escapeHtml(med.chronic || '—')}</span></div>
+                    <div class="med-row-premium"><span class="med-label">💊 Препараты</span><span>${escapeHtml(med.medications || '—')}</span></div>
+                    <div class="med-row-premium"><span class="med-label">📏 Вес/Рост</span><span><strong>${med.weight || '—'} кг</strong> / <strong>${med.height || '—'} см</strong></span></div>
+                    <div class="emergency-premium"><i class="fas fa-phone-alt"></i> <strong>Экстренный контакт:</strong><br>${escapeHtml(med.emergencyContact || '—')}</div>
+                    ${currentUser ? '<div class="badge" style="margin-top:12px;"><i class="fas fa-edit"></i> Данные можно редактировать в панели управления</div>' : ''}
+                `;
+            } else {
+                accessPanel.style.display = 'block';
+                dataDisplay.classList.remove('visible');
+            }
+        }
+
+        function updateBusinessKPIs() {
+            if (currentDemoProfile === 'business' && !currentUser) {
+                const kpiCards = document.querySelectorAll('.kpi-card');
+                if (kpiCards.length >= 4) {
+                    const revenueVal = (Math.random() * 5 + 10).toFixed(1);
+                    const clientsVal = Math.floor(Math.random() * 30 + 140);
+                    const satisfactionVal = (Math.random() * 0.5 + 99.5).toFixed(2);
+                    const responseVal = (Math.random() * 0.5 + 0.5).toFixed(1);
+                    kpiCards[0].querySelector('.kpi-value').textContent = `₽${revenueVal}M`;
+                    kpiCards[1].querySelector('.kpi-value').textContent = clientsVal;
+                    kpiCards[2].querySelector('.kpi-value').textContent = `${satisfactionVal}%`;
+                    kpiCards[3].querySelector('.kpi-value').textContent = `${responseVal}с`;
+                    if (devModeActive) addLog(
+                        `📊 KPI обновлены: Revenue=₽${revenueVal}M, Clients=${clientsVal}, Satisfaction=${satisfactionVal}%, Response=${responseVal}с`,
+                        'info');
+                }
+            }
+        }
+
+        function renderBottomPanel() {
+            const panelInner = document.getElementById('panelInner');
+            if (!currentUser) {
+                panelInner.innerHTML = `
+                    <div>
+                        <div style="margin-bottom:16px;"><i class="fas fa-sign-in-alt"></i> <strong style="font-size:1.2rem;">Вход для редактирования</strong></div>
+                        <div class="form-group"><label>Логин</label><input type="text" id="loginUsername" placeholder="alexey или demo"></div>
+                        <div class="form-group"><label>Пароль</label><input type="password" id="loginPassword" placeholder="123456 или demo"></div>
+                        <button class="btn" id="doLoginBtn"><i class="fas fa-sign-in-alt"></i> Войти</button>
+                        <div id="loginError" style="margin-top:8px; color:#c44536;"></div>
+                        <hr><div class="badge">Тестовые: alexey/123456 | demo/demo</div>
+                    </div>
+                    <div>
+                        <div style="margin-bottom:16px;"><i class="fas fa-user-plus"></i> <strong style="font-size:1.2rem;">Регистрация</strong></div>
+                        <div class="form-group"><label>Логин</label><input type="text" id="regUsername" placeholder="Логин"></div>
+                        <div class="form-group"><label>Пароль</label><input type="password" id="regPassword" placeholder="Пароль"></div>
+                        <div class="form-group"><label>Телефон</label><input type="tel" id="regPhone" placeholder="+7 XXX XXX-XX-XX"></div>
+                        <div class="form-group"><label>Ваше имя</label><input type="text" id="regFullName" placeholder="Как вас зовут"></div>
+                        <button class="btn btn-success" id="doRegisterBtn"><i class="fas fa-user-plus"></i> Зарегистрироваться</button>
+                        <div id="registerError" style="margin-top:8px; color:#c44536;"></div>
+                    </div>
+                `;
+                document.getElementById('doLoginBtn')?.addEventListener('click', () => {
+                    const username = document.getElementById('loginUsername').value.trim();
+                    const password = document.getElementById('loginPassword').value;
+                    if (login(username, password)) renderAll();
+                    else document.getElementById('loginError').innerHTML = '❌ Неверный логин или пароль';
+                });
+                document.getElementById('doRegisterBtn')?.addEventListener('click', () => {
+                    const username = document.getElementById('regUsername').value.trim();
+                    const password = document.getElementById('regPassword').value;
+                    const phone = document.getElementById('regPhone').value.trim();
+                    const fullName = document.getElementById('regFullName').value.trim();
+                    if (!username || !password || !phone) {
+                        document.getElementById('registerError').innerHTML = '❌ Заполните все поля';
+                        return;
+                    }
+                    const result = register(username, password, phone, fullName);
+                    if (result.success) {
+                        alert(`✅ Регистрация успешна!\nВаш медицинский код: ${result.medicalCode}`);
+                        login(username, password);
+                    } else document.getElementById('registerError').innerHTML = `❌ ${result.error}`;
+                });
+            } else {
+                panelInner.innerHTML = `
+                    <div>
+                        <div style="margin-bottom:16px;"><i class="fas fa-id-card"></i> <strong style="font-size:1.2rem;">Редактировать профиль</strong></div>
+                        <div class="form-group"><label>ФИО</label><input type="text" id="editFullName" value="${escapeHtml(currentUser.profile.fullName)}"></div>
+                        <div class="form-group"><label>Должность</label><input type="text" id="editTitle" value="${escapeHtml(currentUser.profile.title)}"></div>
+                        <div class="form-group"><label>Email</label><input type="email" id="editEmail" value="${escapeHtml(currentUser.profile.email)}"></div>
+                        <div class="form-group"><label>Телефон</label><input type="text" id="editPhone" value="${escapeHtml(currentUser.profile.phone)}"></div>
+                        <div class="form-group"><label>Компания</label><input type="text" id="editCompany" value="${escapeHtml(currentUser.profile.company)}"></div>
+                        <button class="btn" id="updateProfileBtn"><i class="fas fa-save"></i> Обновить</button>
+                        <hr>
+                        <div style="margin-top:16px;"><i class="fas fa-heartbeat"></i> <strong>Редактировать медкарту</strong></div>
+                        <div class="form-group"><label>Группа крови</label><input type="text" id="editBloodType" value="${escapeHtml(currentUser.medical.bloodType || '')}" placeholder="Например: II (A) Rh+"></div>
+                        <div class="form-group"><label>Аллергии</label><input type="text" id="editAllergies" value="${escapeHtml(currentUser.medical.allergies || '')}" placeholder="Список аллергий"></div>
+                        <div class="form-group"><label>Хронические заболевания</label><input type="text" id="editChronic" value="${escapeHtml(currentUser.medical.chronic || '')}" placeholder="Хронические болезни"></div>
+                        <div class="form-group"><label>Препараты</label><input type="text" id="editMedications" value="${escapeHtml(currentUser.medical.medications || '')}" placeholder="Принимаемые препараты"></div>
+                        <div class="form-group"><label>Экстренный контакт</label><input type="text" id="editEmergencyContact" value="${escapeHtml(currentUser.medical.emergencyContact || '')}" placeholder="Контакт для экстренных случаев"></div>
+                        <div class="form-group"><label>Вес (кг)</label><input type="text" id="editWeight" value="${escapeHtml(currentUser.medical.weight || '')}"></div>
+                        <div class="form-group"><label>Рост (см)</label><input type="text" id="editHeight" value="${escapeHtml(currentUser.medical.height || '')}"></div>
+                        <button class="btn" id="updateMedicalBtn"><i class="fas fa-save"></i> Сохранить медкарту</button>
+                    </div>
+                    <div>
+                        <div style="margin-bottom:16px;"><i class="fas fa-key"></i> <strong style="font-size:1.2rem;">Мои ключи</strong></div>
+                        <div style="display:flex; gap:10px;"><input type="text" id="newKeyInput" placeholder="Новый ключ" style="flex:1"><button class="btn btn-success" id="addKeyBtn"><i class="fas fa-plus"></i></button></div>
+                        <div style="display:flex; gap:10px; margin:12px 0;"><button class="btn" id="demoScanBtn" style="background:#6c86a3;"><i class="fas fa-camera"></i> Демо-скан</button><button class="btn" id="clearAllKeysBtn" style="background:#c44536;"><i class="fas fa-trash"></i> Очистить</button></div>
+                        <hr><div class="keys-list" id="keysList"></div><hr>
+                        <div><strong>🔑 Ваш медкод:</strong> <code>${currentUser.medicalCode}</code></div>
+                        <div class="badge" style="margin-top:12px;"><i class="fas fa-info-circle"></i> Медкарта автоматически доступна после входа</div>
+                    </div>
+                `;
+                document.getElementById('updateProfileBtn')?.addEventListener('click', () => {
+                    updateUserData('profile', {
+                        fullName: document.getElementById('editFullName').value,
+                        title: document.getElementById('editTitle').value,
+                        email: document.getElementById('editEmail').value,
+                        phone: document.getElementById('editPhone').value,
+                        company: document.getElementById('editCompany').value
+                    });
+                });
+                document.getElementById('updateMedicalBtn')?.addEventListener('click', () => {
+                    updateUserData('medical', {
+                        bloodType: document.getElementById('editBloodType').value,
+                        allergies: document.getElementById('editAllergies').value,
+                        chronic: document.getElementById('editChronic').value,
+                        medications: document.getElementById('editMedications').value,
+                        emergencyContact: document.getElementById('editEmergencyContact').value,
+                        weight: document.getElementById('editWeight').value,
+                        height: document.getElementById('editHeight').value
+                    });
+                });
+                document.getElementById('addKeyBtn')?.addEventListener('click', () => {
+                    const val = document.getElementById('newKeyInput').value.trim();
+                    if (val) addKey(val);
+                    document.getElementById('newKeyInput').value = '';
+                });
+                document.getElementById('demoScanBtn')?.addEventListener('click', () => addKey("SCAN-" + Math.random()
+                    .toString(36).substring(2, 12).toUpperCase()));
+                document.getElementById('clearAllKeysBtn')?.addEventListener('click', () => {
+                    if (confirm('Удалить все ключи?')) clearAllKeys();
+                });
+
+                const keys = currentUser.keys || [];
+                document.getElementById('keysList').innerHTML = keys.length ? keys.map(key =>
+                    `<div class="key-item"><span><i class="fas fa-tag"></i> ${escapeHtml(key)}</span><button style="background:transparent; border:none; color:#c44536; cursor:pointer;" onclick="window.removeKeyHandler('${escapeHtml(key)}')"><i class="fas fa-trash"></i></button></div>`
+                ).join('') : '<div class="badge">Нет сохранённых ключей</div>';
+            }
+        }
+
+        document.getElementById('unlockMedicalBtn')?.addEventListener('click', () => {
+            if (currentUser) {
+                medicalUnlocked = true;
+                unlockedMedicalData = currentUser;
+                renderMedicalDisplay();
+                addSystemLog(`🔓 Медкарта открыта для авторизованного пользователя: ${currentUser.username}`);
+                return;
+            }
+            const errorDiv = document.getElementById('medicalAccessError');
+            let inputValue;
+            if (activeMethod === 'phone') {
+                inputValue = document.getElementById('phoneInput').value.trim();
+                if (!inputValue) { errorDiv.innerHTML = '❌ Введите номер телефона'; return; }
+                unlockMedical(inputValue, 'phone');
+                errorDiv.innerHTML = '';
+                document.getElementById('phoneInput').value = '';
+            } else {
+                inputValue = document.getElementById('medicalCodeInput').value.trim();
+                if (!inputValue) { errorDiv.innerHTML = '❌ Введите медицинский код'; return; }
+                if (unlockMedical(inputValue, 'code')) {
+                    errorDiv.innerHTML = '';
+                    document.getElementById('medicalCodeInput').value = '';
+                } else errorDiv.innerHTML = '❌ Неверный код (MED123 или DEMO456)';
+            }
+        });
+
+        document.querySelectorAll('.view-btn').forEach(btn => btn.addEventListener('click', () => {
+            if (currentUser) {
+                currentViewMode = btn.getAttribute('data-view');
+                updateCardVisibility();
+            }
+        }));
+
+        document.querySelectorAll('.profile-preview').forEach(el => {
+            el.addEventListener('click', () => {
+                const profile = el.getAttribute('data-profile');
+                const profileName = el.getAttribute('data-name') || profile;
+                const profileType = el.getAttribute('data-type') || 'user';
+
+                if (!currentUser) {
+                    currentDemoProfile = profile;
+                    incrementView(profile);
+                    renderVcardFull();
+                    renderMedicalDisplay();
+                    updateDemoProfileActive();
+                    addSystemLog(
+                        `👀 Просмотр демо-профиля: ${demoProfilesData[profile].profile.fullName}`);
+                    showModal(profile, profileName, profileType, false);
+                } else {
+                    addSystemLog(
+                        `🔄 Авторизованный пользователь переключает демо-профиль на: ${profileName}`);
+                    currentDemoProfile = profile;
+                    incrementView(profile);
+                    renderVcardFull();
+                    renderMedicalDisplay();
+                    updateDemoProfileActive();
+                }
+            });
+        });
+
+        document.getElementById('logoutHeaderBtn')?.addEventListener('click', () => logout());
+        document.getElementById('devModeToggle')?.addEventListener('click', () => toggleDevMode());
+
+        window.removeKeyHandler = (key) => {
+            if (confirm(`Удалить ключ "${key}"?`)) removeKey(key);
+        };
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str.replace(/[&<>]/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[m]));
+        }
+
+        let panelOpen = false;
+        document.getElementById('panelHeader')?.addEventListener('click', () => {
+            panelOpen = !panelOpen;
+            const body = document.getElementById('panelBody');
+            const header = document.getElementById('panelHeader');
+            if (panelOpen) {
+                body.classList.add('open');
+                header.classList.add('open');
+            } else {
+                body.classList.remove('open');
+                header.classList.remove('open');
+            }
+        });
+
+        loadSession();
+        updateViewControlsState();
+        renderAll();
+
+        if (devModeActive) {
+            addSystemLog(
+                `🔐 Система готова | Режим разработчика активен | Шифрование AES-256 | Хэш системы: ${generateHash('ScancaseUltraSystem')}`
+                );
+        }
+
+        setInterval(() => {
+            if (currentDemoProfile === 'business' && !currentUser) updateRadarWithRandom();
+        }, 10000);
+
+        window.updateRadarWithRandom = updateRadarWithRandom;
+        window.updateBusinessKPIs = updateBusinessKPIs;
+        window.removeKeyHandler = window.removeKeyHandler;
+
+        setTimeout(() => {
+            if (!localStorage.getItem('scancase_welcome_shown')) {
+                showWelcomeModal();
+                localStorage.setItem('scancase_welcome_shown', 'true');
+            }
+        }, 500);
+    </script>
+</body>
+</html>
